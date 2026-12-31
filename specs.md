@@ -244,6 +244,7 @@ On a server with several couples, someone who already runs solo can join with a 
 ### Security rules
 
 - Invite codes work once and expire after 24 hours.
+- The invite link carries the code after a `#`, so opening it never sends the code to the server or its logs. The page can't name the person who sent the invite.
 - Opening the invite link must not use up the code, because chat apps open links for previews. Only submitting it in the app does.
 - Setup, invite and recovery codes: at most 10 wrong attempts per hour per IP address, and 100 per hour across the server. nginx must pass on the real client IP.
 - Invite codes have at least 8 random characters, without lookalikes such as O and 0. Recovery codes are longer.

@@ -1,0 +1,16 @@
+services:
+  app:
+    build: .
+    image: chlilaufe
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_PATH: /data/chlilaufe.db
+    # Only nginx on the same machine can reach it.
+    ports:
+      - "127.0.0.1:${HOST_PORT:-3000}:3000"
+    volumes:
+      - data:/data
+
+volumes:
+  data:
